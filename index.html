@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMES 974 | Ragga dancehall de La Réunion</title>
+<meta name="description" content="JAMES, artiste ragga dancehall de La Réunion. Musique, vidéos, parcours et booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #ffffff;
+    --carte: #f3f5f9;
+    --carte-2: #e8edf6;
+    --bord: rgba(10, 20, 40, 0.10);
+    --texte: #0b0d12;
+    --gris: #5a6272;
+    --lave: #1d4ed8;
+    --braise: #38bdf8;
+    --rayon: 22px;
+    --max: 1240px;
+    --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--noir); color: var(--texte);
+    font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.6; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Grain */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lave); }
+  .titre { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.005em; font-size: clamp(48px, 8vw, 104px); }
+  .titre .vide { color: transparent; -webkit-text-stroke: 1.5px var(--texte); }
+
+  /* Nav flottante */
+  .nav {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50;
+    display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 20px;
+    background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--bord); border-radius: 999px; white-space: nowrap;
+  }
+  .nav .logo { font-family: var(--display); font-size: 20px; letter-spacing: 0.03em; margin-right: 14px; }
+  .nav .logo b { color: var(--lave); font-weight: 400; }
+  .nav a.l { font-size: 14px; font-weight: 500; color: var(--gris); padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
+  .nav a.l:hover { color: var(--texte); background: rgba(10,20,40,0.06); }
+  .nav a.book { background: var(--texte); color: var(--noir); font-weight: 700; font-size: 14px; padding: 9px 18px; border-radius: 999px; }
+  .nav a.book:hover { background: var(--braise); }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 120px 0 80px; isolation: isolate; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); z-index: -1; opacity: 0.35; }
+  .blob.a { width: 46vw; height: 46vw; background: var(--lave); bottom: -22vw; left: 28vw; animation: flotte 14s ease-in-out infinite alternate; }
+  .blob.b { width: 30vw; height: 30vw; background: var(--braise); bottom: -12vw; left: 48vw; opacity: .55; animation: flotte 11s ease-in-out infinite alternate-reverse; }
+  .blob.c { width: 22vw; height: 22vw; background: #0b2a8a; top: 10vh; left: -6vw; opacity: .5; animation: flotte 17s ease-in-out infinite alternate; }
+  @keyframes flotte { to { transform: translate(6vw, -5vw) scale(1.15); } }
+  .hero-inner { text-align: center; position: relative; }
+  .hero .label { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid var(--bord); border-radius: 999px; background: rgba(255,255,255,0.65); }
+  .hero .label i { width: 8px; height: 8px; border-radius: 50%; background: var(--lave); box-shadow: 0 0 12px var(--lave); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .geant {
+    font-family: var(--display); text-transform: uppercase; font-weight: 400;
+    font-size: clamp(100px, min(17vw, 28vh), 260px); line-height: 0.8; letter-spacing: -0.01em; margin: 28px 0 8px;
+  }
+  .geant span { display: block; }
+  .geant .num { color: transparent; -webkit-text-stroke: 2px var(--texte); font-size: 0.62em; }
+  .hero p { max-width: 540px; margin: 24px auto 0; color: #3a4150; font-size: 18px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1px solid var(--bord); transition: transform .2s, background .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); border-color: rgba(10,20,40,.35); }
+  .btn.plein { background: var(--lave); border-color: var(--lave); color: #fff; }
+  .btn.plein:hover { background: #3b6cf0; }
+  .btn svg { width: 16px; height: 16px; }
+  .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); }
+
+  /* Bandeau défilant */
+  .marquee { border-block: 1px solid var(--bord); background: var(--lave); color: #fff; overflow: hidden; transform: rotate(-1.5deg); margin: 0 -2vw; }
+  .marquee .piste { display: flex; width: max-content; animation: defile 28s linear infinite; }
+  .marquee span { font-family: var(--display); font-size: clamp(28px, 4vw, 48px); text-transform: uppercase; padding: 14px 0; white-space: nowrap; }
+  .marquee span::after { content: "/"; margin: 0 28px; opacity: .45; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+
+  section { padding: 130px 0; position: relative; }
+  .tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; flex-wrap: wrap; }
+  .tete p { color: var(--gris); max-width: 380px; }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(190px, auto); gap: 14px; }
+  .tuile { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 28px; position: relative; overflow: hidden; }
+  .tuile.grande { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+    background: radial-gradient(circle at 100% 100%, rgba(29,78,216,.35), transparent 55%), var(--carte); }
+  .tuile.grande h3 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3.4vw, 48px); line-height: 1; text-transform: uppercase; }
+  .tuile.grande p { color: #3a4150; max-width: 460px; font-size: 17px; }
+  .tuile .chiffre { font-family: var(--display); font-size: 72px; line-height: 1; color: var(--texte); }
+  .tuile .chiffre em { font-style: normal; color: var(--lave); }
+  .tuile .legende { color: var(--gris); font-size: 14px; margin-top: 8px; }
+  .tuile.large { grid-column: span 2; }
+  .tuile.accent { background: var(--lave); color: #fff; }
+  .tuile.accent .legende { color: rgba(255,255,255,.85); }
+  .tuile.accent .chiffre { color: #fff; }
+
+  /* Discographie */
+  .rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .album { group: x; position: relative; }
+  .cover {
+    aspect-ratio: 1; border-radius: var(--rayon); position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 22px;
+    border: 1px solid var(--bord); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s;
+  }
+  .album:hover .cover { transform: translateY(-8px) rotate(-1.2deg); box-shadow: 0 30px 60px -20px rgba(29,78,216,.45); }
+  .cover .an { font-size: 13px; font-weight: 700; letter-spacing: .15em; opacity: .85; }
+  .cover .nom { font-family: var(--display); text-transform: uppercase; font-size: clamp(34px, 3.4vw, 50px); line-height: .9; }
+  .c1 { background: radial-gradient(circle at 30% 110%, #38bdf8, #1d4ed8 40%, #0b1b4d 80%); }
+  .c2 { background: conic-gradient(from 200deg at 70% 30%, #38bdf8, #1d4ed8, #0b1b4d, #38bdf8); color: #fff; }
+  .c3 { background: repeating-radial-gradient(circle at 50% 50%, #1c1916 0 10px, #27221e 10px 12px); }
+  .c3::before { content: ""; position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; background: var(--lave); top: 33%; left: 33%; box-shadow: 0 0 0 10px #0a0908; }
+  .c3 > * { position: relative; }
+  .c4 { background: linear-gradient(160deg, #2c2722, #0a0908 70%); }
+  .c4 .nom { color: transparent; -webkit-text-stroke: 1.5px var(--texte); }
+  .cover.pochette-img { padding: 0; background: #000; }
+  .cover.pochette-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .album .info { padding: 16px 4px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .album .info strong { font-size: 16px; }
+  .album .info span { color: var(--gris); font-size: 13px; }
+  .album details { padding: 8px 4px 0; }
+  .album summary { cursor: pointer; color: var(--gris); font-size: 13px; list-style: none; }
+  .album summary::before { content: "+ "; color: var(--lave); font-weight: 700; }
+  .album details[open] summary::before { content: "- "; }
+  .album ol { margin: 8px 0 0 18px; color: #3a4150; font-size: 13px; line-height: 1.8; }
+  .album a.ecoute { display: inline-block; margin: 10px 4px 0; font-size: 13px; font-weight: 700; color: var(--lave); }
+  .plume { margin-top: 40px; padding: 22px 26px; border: 1px dashed rgba(10,20,40,.18); border-radius: var(--rayon); color: var(--gris); }
+  .plume b { color: var(--texte); }
+
+  /* Vidéos */
+  .video { border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--bord); aspect-ratio: 16 / 9; background: var(--carte); position: relative; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-bas { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 16px; flex-wrap: wrap; color: var(--gris); }
+
+  .c5 { background: radial-gradient(circle at 80% 20%, #38bdf8 0 12%, transparent 13%), linear-gradient(200deg, #1d4ed8, #0b1b4d 75%); }
+  .clips { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .yt { position: relative; aspect-ratio: 16 / 9; border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--bord); background: var(--carte) center / cover no-repeat; cursor: pointer; display: block; width: 100%; color: #fff; text-align: left; font: inherit; }
+  .yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.85)); transition: opacity .3s; }
+  .yt:hover::after { opacity: .7; }
+  .yt .play { position: absolute; z-index: 1; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--lave); display: grid; place-items: center; transition: transform .25s; box-shadow: 0 10px 30px rgba(29,78,216,.5); }
+  .yt:hover .play { transform: scale(1.1); }
+  .yt .play svg { width: 22px; height: 22px; margin-left: 4px; }
+  .yt .leg { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .yt .leg strong { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1; }
+  .yt .leg span { font-size: 13px; color: rgba(255,255,255,.8); white-space: nowrap; }
+  .yt.une .leg strong { font-size: clamp(34px, 4.5vw, 60px); }
+  .clips .yt.large { grid-column: span 2; aspect-ratio: auto; }
+  .clips .yt .leg { flex-direction: column; align-items: flex-start; gap: 4px; left: 16px; right: 16px; bottom: 14px; }
+  .clips .yt .leg strong { font-size: 22px; }
+  .clips .yt .leg span { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .clips .yt.large .leg strong { font-size: 30px; }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
+  .nouveau { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; padding: 34px; border-radius: 28px; background: var(--carte); border: 1px solid var(--bord); }
+  .nouveau h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 6vw, 84px); line-height: .9; margin: 14px 0; }
+  .nouveau p { color: var(--gris); }
+  .medias { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+  .media { padding: 24px; border-radius: var(--rayon); background: var(--carte); border: 1px solid var(--bord); transition: border-color .25s; }
+  .media:hover { border-color: var(--lave); }
+  .media .label { color: var(--gris); }
+  .media strong { display: block; font-size: 18px; margin-top: 8px; }
+  @media (max-width: 1000px) { .clips { grid-template-columns: repeat(2, 1fr); } .nouveau { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .clips, .medias { grid-template-columns: 1fr; } .clips .yt.large { grid-column: span 1; aspect-ratio: 16 / 9; } }
+
+  .hero-photo { position: absolute; right: max(24px, calc((100vw - var(--max)) / 2 + 24px)); top: 110px; bottom: 70px; width: min(36vw, 500px); height: auto;
+    object-fit: cover; object-position: 50% 18%; z-index: -1; border-radius: 28px; box-shadow: 0 40px 80px -30px rgba(29,78,216,.45); }
+  .hero.avec-photo .hero-inner { text-align: left; width: 100%; }
+  .hero.avec-photo p { margin-left: 0; max-width: 430px; text-shadow: 0 1px 16px rgba(255,255,255,.95); }
+  .hero.avec-photo .cta { justify-content: flex-start; }
+  .tuile.photo { padding: 0; background: #000; min-height: 240px; }
+  .tuile.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; position: absolute; inset: 0; }
+  .colle img { width: 100%; border-radius: var(--rayon); margin-top: 28px; border: 1px solid var(--bord); }
+  .credit { font-size: 12px; color: var(--gris); margin-top: 8px; }
+  .etape.fort { border-color: rgba(29,78,216,.45); background: linear-gradient(135deg, rgba(29,78,216,.12), var(--carte) 60%); }
+  .etape ul { margin: 8px 0 0 18px; color: #3a4150; font-size: 15px; }
+  .bande-photo { margin-top: 14px; border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--bord); position: relative; }
+  .bande-photo img { width: 100%; height: clamp(260px, 38vw, 460px); object-fit: cover; object-position: 50% 30%; display: block; filter: grayscale(1) contrast(1.1); }
+  .bande-photo figcaption { position: absolute; left: 22px; bottom: 18px; font-family: var(--display); text-transform: uppercase; font-size: clamp(26px, 3.5vw, 44px); line-height: 1; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+  @media (max-width: 760px) {
+    .hero.avec-photo { padding-top: 96px; align-content: start; }
+    .hero-photo { position: static; width: calc(100% - 48px); height: 62vw; max-height: 380px; margin: 0 24px 8px; z-index: auto; }
+    .hero.avec-photo .geant { margin-top: 20px; }
+  }
+
+  /* Parcours */
+  .parcours { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
+  .parcours .colle { position: sticky; top: 120px; align-self: start; }
+  .parcours .colle p { color: var(--gris); margin-top: 20px; max-width: 360px; }
+  .etapes { display: grid; gap: 14px; }
+  .etape { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 26px; border-radius: var(--rayon); background: var(--carte); border: 1px solid var(--bord); transition: border-color .3s, background .3s; }
+  .etape:hover { border-color: rgba(29,78,216,.5); background: var(--carte-2); }
+  .etape .an { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--lave); }
+  .etape h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .etape p { color: #3a4150; font-size: 15px; }
+
+  /* Scène + collabs */
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .scene { padding: 28px 24px; border-radius: var(--rayon); background: var(--carte); border: 1px solid var(--bord); min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+  .scene .n { font-size: 13px; color: var(--gris); font-weight: 700; }
+  .scene .lieu { font-family: var(--display); text-transform: uppercase; font-size: 30px; line-height: 1; }
+  .scene .ou { color: var(--gris); font-size: 14px; margin-top: 8px; }
+  .noms { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 56px; }
+  .noms span { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--bord); background: var(--carte); font-size: 15px; transition: background .2s, color .2s; }
+  .noms span:hover { background: var(--texte); color: var(--noir); }
+
+  .scene.fort { color: #fff; grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg, #1d4ed8, #0b2a8a); border-color: transparent; }
+  .scene.fort .lieu { font-size: clamp(48px, 6vw, 88px); }
+  .scene.fort .ou, .scene.fort .n { color: rgba(255,255,255,.85); font-size: 16px; }
+  @media (max-width: 640px) { .scene.fort { grid-column: span 1; grid-row: span 1; } }
+
+  /* Ecouter */
+  .plateformes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .pf { padding: 26px 22px; border-radius: var(--rayon); background: var(--carte); border: 1px solid var(--bord); display: flex; flex-direction: column; gap: 40px; transition: transform .25s, border-color .25s, background .25s; }
+  .pf:hover { transform: translateY(-4px); border-color: var(--lave); background: var(--carte-2); }
+  .pf .fl { align-self: flex-end; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bord); display: grid; place-items: center; transition: background .25s, transform .25s; }
+  .pf:hover .fl { color: #fff; background: var(--lave); transform: rotate(-45deg); }
+  .pf strong { font-size: 20px; display: block; }
+  .pf span { font-size: 13px; color: var(--gris); }
+
+  /* Booking */
+  .booking { color: #fff; border-radius: 32px; padding: clamp(40px, 7vw, 90px); text-align: center; position: relative; overflow: hidden; isolation: isolate;
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a 60%, #0b1b4d); }
+  .booking::before { content: ""; position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; background: var(--braise); filter: blur(90px); opacity: .5; top: -30%; right: -15%; z-index: -1; }
+  .booking .titre { font-size: clamp(56px, 10vw, 140px); }
+  .booking p { max-width: 480px; margin: 18px auto 32px; font-size: 18px; color: rgba(255,255,255,.88); }
+  .booking .btn { background: #0b0d12; border-color: #0b0d12; color: #fff; font-size: 17px; padding: 18px 32px; }
+  @media (max-width: 640px) { .booking { padding: 40px 20px; } .booking .btn { font-size: 15px; padding: 15px 20px; max-width: 100%; } }
+
+  footer { padding: 50px 0 40px; color: var(--gris); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer .signe { font-family: var(--display); font-size: 22vw; line-height: .8; text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(10,20,40,.1); margin-bottom: 30px; user-select: none; }
+
+  /* Apparition au défilement */
+  .rev { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+  .rev.vu { opacity: 1; transform: none; }
+
+  @media (max-width: 1000px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .rail { grid-template-columns: repeat(2, 1fr); }
+    .scenes { grid-template-columns: repeat(2, 1fr); }
+    .plateformes { grid-template-columns: repeat(2, 1fr); }
+    .parcours { grid-template-columns: 1fr; gap: 36px; }
+    .parcours .colle { position: static; }
+  }
+  @media (max-width: 640px) {
+    .nav a.l { display: none; }
+    section { padding: 90px 0; }
+    .bento, .scenes { grid-template-columns: 1fr; }
+    .rail { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .album .info { flex-direction: column; gap: 0; }
+    .tuile.grande, .tuile.large { grid-column: span 1; }
+    .etape { grid-template-columns: 1fr; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rev { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigation principale">
+  <a class="logo" href="#top">JAMES<b>974</b></a>
+  <a class="l" href="#musique">Musique</a>
+  <a class="l" href="#videos">Vidéos</a>
+  <a class="l" href="#parcours">Parcours</a>
+  <a class="l" href="#ecouter">Écouter</a>
+  <a class="book" href="#booking">Booking</a>
+</nav>
+
+<header class="hero avec-photo" id="top">
+  <img class="hero-photo" src="img/portrait.jpg" alt="JAMES, guitare à la main">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <div class="wrap hero-inner">
+    <span class="label"><i></i>Ragga dancehall, La Réunion</span>
+    <h1 class="geant"><span>James</span><span class="num">974</span></h1>
+    <p>La voix de « Vanessa et Magalie » et « Perse Mon Rou ». Du rap des années 90 au ragga dancehall kréol, 30 ans de micro et de scène.</p>
+    <div class="cta">
+      <a class="btn plein" href="#videos">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Voir les clips
+      </a>
+      <a class="btn" href="#musique">Discographie</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Défiler</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="piste">
+    <span>Vanessa et Magalie</span><span>Perse Mon Rou</span><span>Guid a nou</span><span>La Fors</span><span>Zanset</span><span>Li vé viv</span>
+    <span>Vanessa et Magalie</span><span>Perse Mon Rou</span><span>Guid a nou</span><span>La Fors</span><span>Zanset</span><span>Li vé viv</span>
+  </div>
+</div>
+
+<main>
+  <section id="apropos">
+    <div class="wrap">
+      <div class="bento">
+        <div class="tuile grande rev">
+          <div class="label">L'artiste</div>
+          <div>
+            <h3>Un phénomène de la scène reggae dancehall réunionnaise</h3>
+            <p style="margin-top:16px">C'est sur scène que se dégagent sa forte personnalité et son charisme. Des sound systems aux discothèques et aux grands festivals, JAMES sait faire bouger son public et l'emmener dans son monde. Compositeur, réalisateur et arrangeur, il est de presque tous les bons coups du groove local depuis 1995.</p>
+          </div>
+        </div>
+        <div class="tuile photo large rev"><img src="img/live.jpg" alt="JAMES sur scène, micro en main" loading="lazy"></div>
+        <div class="tuile accent large rev"><div class="chiffre">30 ans</div><div class="legende">De carrière, fêtés au Fanal le 5 décembre 2025</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="musique">
+    <div class="wrap">
+      <div class="tete rev">
+        <h2 class="titre">Disco<span class="vide">graphie</span></h2>
+      </div>
+      <div class="rail">
+        <article class="album rev">
+          <div class="cover pochette-img"><img src="img/james-live.jpg" alt="Pochette de l'album JAMES Live" loading="lazy" style="object-fit: contain"></div>
+          <div class="info"><strong>JAMES Live</strong><span>Album, 16 titres</span></div>
+          <details><summary>À propos</summary><ol style="list-style:none;margin-left:0"><li>Album live enregistré à La Réunion, mixé à Paris par LS de Liberty.</li></ol></details>
+          <a class="ecoute" href="https://www.youtube.com/watch?v=J4Yj3Fw54y4">Écouter</a>
+        </article>
+        <article class="album rev">
+          <div class="cover pochette-img"><img src="img/les-mi-bles.jpg" alt="Pochette de l'album Lès mi blès de JAMES" loading="lazy"></div>
+          <div class="info"><strong>Lès mi blès</strong><span>Album</span></div>
+          <details><summary>11 titres</summary>
+            <ol><li>Li vé viv'</li><li>Asé</li><li>Mi em a ou</li><li>Rasta</li><li>On m'a dit</li><li>Soldat de Jah</li><li>Lepen' Sarko</li><li>Mi burn</li><li>Polis</li><li>Badman</li><li>Réspèk</li></ol>
+          </details>
+          <a class="ecoute" href="https://www.youtube.com/watch?v=AQKcZ_w2LUY">Écouter</a>
+        </article>
+        <article class="album rev">
+          <div class="cover pochette-img"><img src="img/brille.jpg" alt="Pochette de l'album Brillé de JAMES" loading="lazy"></div>
+          <div class="info"><strong>Brillé</strong><span>Album, 2M Prod</span></div>
+          <details><summary>À propos</summary><ol style="list-style:none;margin-left:0"><li>Album ragga dancehall réalisé pour le label 2M Prod.</li></ol></details>
+        </article>
+        <article class="album rev">
+          <div class="cover pochette-img"><img src="img/la-tuerie.jpg" alt="Pochette de l'album La Tuerie de JAMES" loading="lazy"></div>
+          <div class="info"><strong>La Tuerie</strong><span>Premier album</span></div>
+          <details><summary>8 titres</summary>
+            <ol><li>Intro</li><li>Le dj</li><li>Comment c</li><li>Marie Jeanne</li><li>Maman</li><li>La tuerie</li><li>Mash up</li><li>One night</li></ol>
+          </details>
+          <a class="ecoute" href="https://www.youtube.com/watch?v=s4IeLpY6w2I">Écouter</a>
+        </article>
+      </div>
+      <div class="plume rev">Singles et featurings : <b>La Fors</b> (Vol Dan Tas 2, 2017), <b>King Inna Di Earth</b> (Ti Rat et Rouge Reggae feat. James, 2023), <b>Natty Dread</b> (feat. Natty Dread, album Foulnacou, 2024), <b>Vanessa et Magalie</b>, <b>Perse Mon Rou</b> (feat. FuturCrew), <b>Guid a nou</b>, <b>Zanset</b>.</div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="tete rev">
+        <h2 class="titre">Les <span class="vide">clips</span></h2>
+        <p>Clips officiels et versions les plus partagées. Cliquez pour lancer la lecture.</p>
+      </div>
+      <button class="yt une rev" data-id="2SjF28HMw3k" style="background-image:url(https://i.ytimg.com/vi/2SjF28HMw3k/hqdefault.jpg)" aria-label="Lire Vanessa Magalie, version Dj Sébak"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>Vanessa Magalie</strong><span>Dj Sébak, 100 % soleil</span></span></button>
+      <div class="clips">
+        <button class="yt large rev" data-id="SR0rqubBP3c" style="background-image:url(https://i.ytimg.com/vi/SR0rqubBP3c/hqdefault.jpg)" aria-label="Lire Vanessa et Magalie, clip officiel"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>Vanessa et Magalie</strong><span>Clip officiel</span></span></button>
+        <button class="yt  rev" data-id="X6GTu7lp1LA" style="background-image:url(https://i.ytimg.com/vi/X6GTu7lp1LA/hqdefault.jpg)" aria-label="Lire Perse Mon Rou"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>Perse Mon Rou</strong><span>feat. FuturCrew</span></span></button>
+        <button class="yt  rev" data-id="uqQ8Pp0ajy4" style="background-image:url(https://i.ytimg.com/vi/uqQ8Pp0ajy4/hqdefault.jpg)" aria-label="Lire Natty Dread, feat. James"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>Natty Dread</strong><span>Natty Dread feat. James</span></span></button>
+        <button class="yt  rev" data-id="4L4eYF_FZFk" style="background-image:url(https://i.ytimg.com/vi/4L4eYF_FZFk/hqdefault.jpg)" aria-label="Lire King Inna Di Earth, feat. James"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>King Inna Di Earth</strong><span>Ti Rat et Rouge Reggae feat. James</span></span></button>
+        <button class="yt  rev" data-id="1I3tu_v6PRI" style="background-image:url(https://i.ytimg.com/vi/1I3tu_v6PRI/hqdefault.jpg)" aria-label="Lire Guid a nou"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>Guid a nou</strong></span></button>
+        <button class="yt large rev" data-id="SUFxt4AINPY" style="background-image:url(https://i.ytimg.com/vi/SUFxt4AINPY/hqdefault.jpg)" aria-label="Lire La Force"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>La Force</strong><span>Version Jdgang Rap</span></span></button>
+        <button class="yt  rev" data-id="aWQdsqeZ4pQ" style="background-image:url(https://i.ytimg.com/vi/aWQdsqeZ4pQ/hqdefault.jpg)" aria-label="Lire La Fors, clip officiel"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>La Fors</strong><span>Clip officiel</span></span></button>
+        <button class="yt  rev" data-id="ZpVZrXIZ2bI" style="background-image:url(https://i.ytimg.com/vi/ZpVZrXIZ2bI/hqdefault.jpg)" aria-label="Lire Zanset"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>Zanset</strong></span></button>
+        <button class="yt  rev" data-id="AQKcZ_w2LUY" style="background-image:url(https://i.ytimg.com/vi/AQKcZ_w2LUY/hqdefault.jpg)" aria-label="Lire Li vé viv"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>Li vé viv</strong></span></button>
+        <button class="yt  rev" data-id="pZsrbfNzdDw" style="background-image:url(https://i.ytimg.com/vi/pZsrbfNzdDw/hqdefault.jpg)" aria-label="Lire JAMES 974 medley"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span class="leg"><strong>JAMES 974 medley</strong><span>24 min</span></span></button>
+      </div>
+      <div class="video-bas rev">
+        <span>124 vidéos, chaîne active depuis 2007.</span>
+        <a class="btn" href="https://www.youtube.com/@james97490">Ouvrir la chaîne YouTube</a>
+      </div>
+      <div class="medias">
+        <a class="media rev" href="https://www.youtube.com/watch?v=bAgO_Oop0mM"><span class="label">Interview, Piment Cabri</span><strong>« Plume engagée ou paroles d'amour »</strong></a>
+        <a class="media rev" href="https://www.youtube.com/watch?v=CQsM9nE3eNA"><span class="label">Émission, Autour d'un bon cari</span><strong>Épisode 9 avec James et FuturCrew</strong></a>
+        <a class="media rev" href="https://www.youtube.com/watch?v=lkR1u59PCNw"><span class="label">Remix, Vaillants Industry</span><strong>Dim420 feat. James, Vanessa Magalie</strong></a>
+        <a class="media rev" href="https://www.youtube.com/watch?v=9WSqHU0EyH8"><span class="label">Live, Florilèges 2024</span><strong>« Frans » sur scène</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="wrap parcours">
+      <div class="colle rev">
+        <h2 class="titre">Le <span class="vide">parcours</span></h2>
+        <p>JAMES touche à toutes les disciplines du hip-hop avant de trouver sa voie : le reggae dancehall, en live et en direct.</p>
+        <img src="img/silhouette.jpg" alt="Silhouette de JAMES au micro" loading="lazy">
+        <div class="credit">Photo : Yannick Riet</div>
+      </div>
+      <div class="etapes">
+        <div class="etape rev"><div class="an">1995</div><div><h3>Les débuts avec CEDC</h3><p>Avec quelques dalons de galère, il monte un groupe de rap. Les répétitions se font là où ils peuvent brancher leur poste, jusqu'au village jeune, où répètent plusieurs groupes du quartier dont KOM ZOT, qui va changer leur vision musicale. Avec CEDC (Caniards Eduquer Dans la Cours), il écume les scènes de l'île : du live et direct, en acoustique.</p></div></div>
+        <div class="etape rev"><div class="an">1996</div><div><h3>Lauréats</h3><p>CEDC remporte le Run Rap Festival en 1996 (avec une compilation du même nom), puis rafle tout à La Clameur des Bambous en 1999. Le groupe tourne dans toute la région et sort l'album « Somnifrero ».</p></div></div>
+        <div class="etape rev"><div class="an">2000</div><div><h3>En solo</h3><p>Invité sur l'album de KOM ZOT, il enchaîne les grosses scènes, dont la première partie du légendaire groupe jamaïcain The Gladiators à la ravine Saint-Leu. JAMES se lance en solo.</p></div></div>
+        <div class="etape rev"><div class="an">2001</div><div><h3>La Tuerie, Tingaling, Raggatac</h3><p>« La Tuerie » est enregistré à Paris au studio Recorder, avec Guy N'Sangue, musicien de Jean-Luc Ponty, à la basse. Suit l'énorme succès de « Tingaling » avec son pote de toujours Renlo, auteur de l'album « Raggatac », pour lequel JAMES compose le tube « Confiance en moi ».</p></div></div>
+        <div class="etape rev"><div class="an">Groove</div><div><h3>Dans tous les bons coups</h3><p>Compositeur, réalisateur et arrangeur sur de nombreuses compilations : « Bad Girl » (plus de 10 000 exemplaires vendus à La Réunion), Kafmalbar, KNC, Sista Lova, RT, MC Pablo, « Hit Fever » (Raskok Fever avec Thierry Gauliris de Baster).</p></div></div>
+        <div class="etape fort rev"><div class="an">2005</div><div><h3>Les tubes</h3><p>« Vanessa Magalie », « Madame Antoine », « Ah qu'elles sont jolies », « Respek », « Li vé » : des succès qui montent vite à la première place des ventes et des hits locaux.</p></div></div>
+        <div class="etape rev"><div class="an">2006</div><div><h3>Brillé, Lès mi blès</h3><p>« Brillé », du pur ragga dancehall réalisé pour le label 2M Prod. Fin 2006, « Lès mi blès », l'album qu'il qualifie lui-même de celui de la maturité. Puis sort l'album « JAMES Live ».</p></div></div>
+        <div class="etape rev"><div class="an">2017</div><div><h3>La Fors</h3><p>Sortie du titre « La Fors » sur la compilation Vol Dan Tas 2.</p></div></div>
+        <div class="etape rev"><div class="an">2018</div><div><h3>Premières parties</h3><p>Jusqu'en 2021 : premières parties de Daddy Nutea, Kalash (Florilèges) et Féfé, Palaxa, Kabar Mafate. Scènes avec le collectif Reggae 974 United (50 ans du Téat Saint-Gilles, octobre 2021) et le collectif Vol Dan Tas (Kabardock, fête de Saint-Paul, Florilèges).</p></div></div>
+        <div class="etape fort rev"><div class="an">2022</div><div><h3>Wagram Music</h3><p>Signature d'un contrat d'édition pour « Vanessa Magalie » chez Wagram Music France. Festival RunJam, « 10 zan lorkès » au Téat Saint-Gilles, Cité des Arts, 30 ans de Natty Dread à la ravine Saint-Leu, Florilèges.</p></div></div>
+        <div class="etape rev"><div class="an">2023</div><div><h3>Purity Riddim</h3><p>Signature avec Evidence Music sur le Purity Riddim, qui réunit les grands noms de la nouvelle scène jamaïcaine et réunionnaise. Fête de la musique place de la République à Paris et à Lyon, I Love 974, Génération Ragga, fête de La Salette, première partie de Danakil. Sortie de « King Inna Di Earth » de Ti Rat et Rouge Reggae, feat. James.</p></div></div>
+        <div class="etape rev"><div class="an">2024</div><div><h3>Natty Dread</h3><p>Sortie de « Natty Dread » en featuring avec Natty Dread, sur l'album « Foulnacou ». 60e fête de Saint-Paul, 14 juillet au Barachois.</p></div></div>
+        <div class="etape fort rev"><div class="an">2025</div><div><h3>30 ans de carrière</h3><p>Le 5 décembre 2025, JAMES fête ses 30 ans de carrière sur la scène du Fanal.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scene">
+    <div class="wrap">
+      <div class="tete rev">
+        <h2 class="titre">Sur <span class="vide">scène</span></h2>
+        <p>Des sound systems aux festivals, de La Réunion à Paris, Maurice et aux Seychelles : c'est en live que JAMES se révèle.</p>
+      </div>
+      <div class="scenes">
+        <div class="scene fort rev"><span class="n">01</span><div><div class="lieu">Le Fanal</div><div class="ou">30 ans de carrière, 5 décembre 2025</div></div></div>
+        <div class="scene rev"><span class="n">02</span><div><div class="lieu">Sakifo</div><div class="ou">Saint-Pierre, La Réunion</div></div></div>
+        <div class="scene rev"><span class="n">03</span><div><div class="lieu">Florilèges</div><div class="ou">Le Tampon, plusieurs éditions</div></div></div>
+        <div class="scene rev"><span class="n">04</span><div><div class="lieu">Paris et Lyon</div><div class="ou">Fête de la musique 2023, place de la République</div></div></div>
+        <div class="scene rev"><span class="n">05</span><div><div class="lieu">Stade Victoria</div><div class="ou">Mahé, Seychelles</div></div></div>
+        <div class="scene rev"><span class="n">06</span><div><div class="lieu">SAMEMSA Festival</div><div class="ou">Île Maurice</div></div></div>
+        <div class="scene rev"><span class="n">07</span><div><div class="lieu">Ravine Saint-Leu</div><div class="ou">The Gladiators, 30 ans de Natty Dread</div></div></div>
+        <div class="scene rev"><span class="n">08</span><div><div class="lieu">Téat Saint-Gilles</div><div class="ou">50 ans du Téat, 10 zan lorkès</div></div></div>
+        <div class="scene rev"><span class="n">09</span><div><div class="lieu">Barachois</div><div class="ou">14 juillet 2024, Saint-Denis</div></div></div>
+      </div>
+      <figure class="bande-photo rev"><img src="img/groupe.jpg" alt="JAMES en concert avec ses musiciens et choristes" loading="lazy"><figcaption>Live et direct</figcaption></figure>
+      <p class="intro rev" style="margin:48px 0 0">Premières parties : The Gladiators, Danakil, Kalash, Daddy Nutea, Féfé. Aussi : RunJam, Kabardock, foire de Bras-Panon, fête de Saint-Paul, Génération Ragga, I Love 974.</p>
+      <div class="noms rev">
+        <span>KOM ZOT</span><span>Renlo</span><span>Thierry Gauliris (Baster)</span><span>Natty Dread</span><span>Ti Rat</span><span>Rouge Reggae</span><span>FuturCrew</span><span>Dim420</span>
+        <span>Kafmalbar</span><span>KNC</span><span>Sista Lova</span><span>RT</span><span>MC Pablo</span><span>Babilusion</span><span>Vol Dan Tas</span><span>Reggae 974 United</span>
+        <span>Evidence Music</span><span>Wagram Music</span><span>2M Prod</span><span>LS de Liberty</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecouter">
+    <div class="wrap">
+      <div class="tete rev">
+        <h2 class="titre">Écou<span class="vide">ter</span></h2>
+        <p>Retrouvez JAMES sur les plateformes.</p>
+      </div>
+      <div class="plateformes">
+        <a class="pf rev" href="https://www.youtube.com/@james97490"><span class="fl">&#8594;</span><div><strong>YouTube</strong><span>@james97490, 7,9 k abonnés</span></div></a>
+        <a class="pf rev" href="https://www.instagram.com/kzaljames/"><span class="fl">&#8594;</span><div><strong>Instagram</strong><span>@kzaljames</span></div></a>
+        <a class="pf rev" href="https://www.tiktok.com/@james974officiel"><span class="fl">&#8594;</span><div><strong>TikTok</strong><span>@james974officiel</span></div></a>
+        <a class="pf rev" href="https://www.facebook.com/JAMES97490/"><span class="fl">&#8594;</span><div><strong>Facebook</strong><span>Album JAMES Live</span></div></a>
+        <a class="pf rev" href="https://974zombies.bandcamp.com/album/l-s-mi-bl-s"><span class="fl">&#8594;</span><div><strong>Bandcamp</strong><span>Albums</span></div></a>
+        <a class="pf rev" href="https://www.last.fm/music/James/_/974"><span class="fl">&#8594;</span><div><strong>Last.fm</strong><span>Le titre « 974 »</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="wrap">
+      <div class="booking rev">
+        <div class="label" style="color:#fff">Concerts, sound systems, featurings</div>
+        <h2 class="titre" style="margin-top:18px">Booking</h2>
+        <p>Pour faire monter JAMES sur votre scène ou l'inviter sur un riddim.</p>
+        <a class="btn" href="mailto:james974booking@gmail.com">james974booking@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="signe" aria-hidden="true">JAMES 974</div>
+  <div class="wrap">
+    <span>JAMES 974, La Réunion. Photo de silhouette : Yannick Riet.</span>
+    <span><a href="https://www.youtube.com/@james97490">YouTube</a> · <a href="https://www.instagram.com/kzaljames/">Instagram</a> · <a href="https://www.facebook.com/JAMES97490/">Facebook</a> · <a href="https://www.tiktok.com/@james974officiel">TikTok</a> · <a href="#top">Haut de page</a></span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entrees) => {
+    entrees.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rev').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    io.observe(el);
+  });
+  document.querySelectorAll('.yt').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (b.querySelector('iframe')) return;
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1';
+      f.title = b.getAttribute('aria-label');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      b.appendChild(f);
+    });
+  });
+</script>
+</body>
+</html>
